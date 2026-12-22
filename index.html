@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAY ONE</title>
+<meta name="claude:search" content="A working journaling app in a phone layout. A person writes diary entries with photos, places, events and a mood, chats through their day to get a drafted entry, sees a seven-day mood line, browses a list or calendar, and customizes the journal cover. Bright pink, sky blue and yellow with hand-drawn pictograms. Also a diary, daily journal or mood tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;600&family=Fredoka:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15182f);--out:light-dark(#cfe9fb,#0d0f20);--ink:light-dark(#1c2148,#f3f4ff);--mute:light-dark(#5d6080,#b3b7d6);--mag:light-dark(#d40f56,#ff7aa8);--icon:light-dark(#e8115f,#ff5c95);--pk:#f55d92;--pk2:light-dark(#fce8f0,#3a2140);--bl:#4db6f0;--bl2:light-dark(#d8edfc,#1e3354);--ye:#ffd84f;--ye2:light-dark(#fff0b5,#4a4020);--card:light-dark(#fff,#1e2240);--sh:light-dark(#1c214818,#0006);--cy:#22c3d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--out)}
+body{margin:0;color:var(--ink);font:17px/1.5 'Comic Neue','Baloo Bhaijaan 2',sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:42px;line-height:1.08;overflow-wrap:anywhere}h2{font-size:24px;line-height:1.2;display:inline-block;border-bottom:3px solid var(--pk);padding-bottom:3px}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:start}
+input,textarea{width:100%;background:var(--bl2);border:2px solid transparent;border-radius:24px;padding:12px 18px;min-height:48px}textarea{min-height:190px;line-height:1.6;resize:vertical;display:block}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+svg.i{width:30px;height:31px;flex:none;color:var(--icon);display:block}svg.i .a{fill:var(--cy)}svg.i .m{fill:currentColor}.w svg.i{color:#fff}.onb svg.i .a{fill:var(--pk)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="icons.js"></script>
+</head>
+<body>
+<style>
+#app{position:relative;max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;background:var(--bg);overflow:clip;padding:0 20px 150px}
+.blob{position:absolute;left:0;top:0;width:160px;height:84px;background:#f77ba6;border-bottom-right-radius:110px}
+#splash{position:fixed;inset:0;z-index:9;background:var(--out);transition:opacity .35s}#splash>div{position:relative;max-width:480px;height:100%;margin:auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;text-align:center}
+#splash i{position:absolute;border-radius:14px;width:180px;height:180px}#splash h1{font-size:36px}#splash h1 b{color:var(--mag)}
+#splash.off{opacity:0;pointer-events:none}
+.notes{position:relative;width:250px;height:215px}
+</style>
+<div id="splash"><div><span class="blob" style="height:120px"></span>
+<div class="notes"><i style="background:var(--bl);right:0;top:28px;transform:rotate(8deg)"></i><i style="background:var(--ye);right:22px;top:4px;transform:rotate(4deg)"></i><i style="background:var(--pk);left:4px;top:34px;border-bottom-right-radius:50px"></i></div>
+<h1>your <b>Best</b> journal<br>Experience</h1>
+<span style="position:absolute;right:0;bottom:0;width:170px;height:130px;background:var(--ye);border-top-left-radius:120px"></span></div></div>
+
+<main id="app"><div id="v"></div></main>
+
+<style>
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding-top:34px;min-height:86px;margin-bottom:14px}.top>div{display:flex;gap:10px;margin-inline-start:auto}
+.rd{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--pk2)}.rd.w,.pill{background:var(--pk);box-shadow:0 8px 18px #f55d9240}
+.pill{display:flex;border-radius:30px;padding:0 8px}.pill button{width:48px;height:52px;display:grid;place-items:center}
+.sub{color:var(--mute);margin-top:4px}
+.bar{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;border-radius:32px;padding:0 22px;background:var(--pk);color:#fff;font-weight:700;font-size:20px;box-shadow:0 10px 22px #f55d9245}.bar .i:last-child{margin-inline-start:auto}.bar.b{background:var(--bl);box-shadow:0 10px 22px #4db6f045}.bar:disabled{opacity:.5}
+.new{position:relative;overflow:hidden;display:flex;gap:18px;width:100%;margin-top:18px;padding:24px 22px 40px;border-radius:32px;background:var(--bl);color:#fff;font-weight:700}.new b{font-size:24px;display:block;line-height:1.2}.new::after{content:"";position:absolute;right:0;bottom:0;width:40%;height:58px;background:#fff4;border-top-left-radius:60px}.new .rd{position:absolute;right:20px;bottom:20px;z-index:1;width:46px;height:46px;background:#fff}.new .rd .i{color:#e8115f}
+.hd{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.lnk{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:700}.lnk .i{width:22px}
+.chatc{display:flex;align-items:center;justify-content:center;gap:22px;width:100%;padding:26px 16px;background:var(--bl2);border-radius:60px 32px 60px 32px;font-size:22px}.chatc .i:first-child{width:56px;height:58px}.chatc span{transform:rotate(-3deg)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tri button{display:grid;justify-items:center;gap:6px;padding:20px 4px 16px;border-radius:26px;background:var(--pk2);font-weight:700}.tri button:nth-child(2){background:var(--ye2)}.tri button:nth-child(3){background:var(--bl2)}.tri .i{width:44px;height:46px}
+.tabs{display:flex;align-items:center;gap:4px;background:var(--bl);color:#fff;border-radius:28px 28px 0 0;padding:6px 14px 18px;font-weight:700;margin-top:18px}.tabs button{min-height:44px;padding:0 9px}.tabs button[aria-pressed=true] span{border-bottom:3px solid var(--pk)}
+.panel{background:var(--bl2);border-radius:28px;padding:20px;margin-top:-14px}
+.mon{background:var(--pk2);color:var(--mag);font-weight:700;font-size:20px;border-radius:26px;padding:10px 20px;margin:22px 0 12px}
+.ent{display:flex;align-items:center;gap:16px;width:100%;background:var(--card);border-radius:28px;box-shadow:0 6px 20px var(--sh);padding:16px 18px;margin-bottom:14px}.ent .d{color:var(--mag);text-align:center;font-weight:700;font-size:14px;line-height:1.1;padding-inline-end:16px;border-inline-end:2px solid var(--pk);flex:none;width:66px}.ent .d b{display:block;font-size:28px}.ent .t{flex:1}.ent .t b,.ent .t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.ent small{color:var(--mute);font-size:14px}.ent img{width:58px;height:58px;object-fit:cover;border-radius:16px;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.cal button{height:44px;border-radius:14px;text-align:center}.cal .has{background:var(--pk);color:#fff;font-weight:700}.cal .tod{box-shadow:inset 0 0 0 2px var(--mag)}.cal .sel{background:var(--ye);color:#1c2148;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
+.fab{position:fixed;z-index:3;bottom:122px;right:max(20px,calc(50vw - 220px));width:66px;height:66px;box-shadow:0 10px 22px #f55d9260}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.moods button{display:grid;place-items:center;height:68px;border-radius:22px;background:var(--pk2)}.moods .i{width:40px;height:42px}.moods [aria-pressed=true]{background:var(--pk);transform:scale(1.08)}.moods [aria-pressed=true] .i{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:44px;padding:0 18px;border-radius:24px;background:var(--pk2);font-weight:700}.chips button:nth-child(3n+2){background:var(--bl2)}.chips button:nth-child(3n){background:var(--ye2)}.chips [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--mag)}
+label,.lb{display:block;font-weight:700;margin:20px 0 8px}
+.ph{display:flex;flex-wrap:wrap;gap:10px}.ph>*{position:relative;width:92px;height:92px;border-radius:22px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}.ph div button{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center}.ph div button span{background:#1c2148;color:#fff;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px}.ph label{margin:0;background:var(--pk2);display:grid;place-items:center;cursor:pointer}.ph label:focus-within{outline:3px solid var(--cy)}.ph input{position:absolute;opacity:0;inset:0}
+.msg{max-width:84%;padding:12px 18px;border-radius:26px 26px 26px 6px;background:var(--bl2);margin-bottom:12px;width:fit-content;overflow-wrap:anywhere;white-space:pre-wrap}.msg.me{margin-inline-start:auto;background:var(--pk);color:#fff;font-weight:700;border-radius:26px 26px 6px 26px}
+.say{display:flex;gap:10px;margin-top:18px}.say button{flex:none}
+.row{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:8px 18px;background:var(--card);border-radius:26px;box-shadow:0 6px 20px var(--sh);margin-bottom:12px;font-weight:700;font-size:18px}.row .i:last-child:not(:first-child){margin-inline-start:auto;width:22px}.row .i:first-child{width:38px;height:40px}.row span{overflow-wrap:anywhere}
+.cover{position:relative;width:176px;height:222px;margin:20px auto;border-radius:12px 24px 24px 12px;padding:36px 14px 14px 38px;color:#1c2148;box-shadow:0 14px 26px var(--sh);font:700 24px/1.15 Fredoka,'Baloo Bhaijaan 2',sans-serif;overflow:hidden;overflow-wrap:anywhere}.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:22px;background:#1c214830}.cover::after{content:"";position:absolute;right:22px;top:0;width:24px;height:46px;background:var(--rb,#ffd84f);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}.cover .i{width:48px;height:50px;margin-bottom:12px}.cover small{display:block;font-size:15px;margin-top:8px}
+.sw{display:flex;justify-content:space-between}.sw button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px #1c214822}.sw [aria-pressed=true]{outline:3px solid var(--mag);outline-offset:3px}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}.empty .i{margin:0 auto 10px;width:60px;height:62px}
+.txt{color:var(--mag);font-weight:700;min-height:48px;display:block;margin:12px auto 0;padding:0 16px}
+#nav{position:fixed;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);width:min(448px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-radius:36px;padding:6px;box-shadow:0 8px 28px var(--sh)}#nav button{display:grid;justify-items:center;padding:8px 0 6px;border-radius:30px;font-weight:700;font-size:15px}#nav [aria-current]{background:var(--pk2);color:var(--mag)}
+#toast{position:fixed;z-index:8;left:50%;bottom:120px;transform:translateX(-50%);background:#1c2148;color:#fff;border-radius:26px;padding:12px 22px;font-weight:700;width:max-content;max-width:88vw}
+</style>
+<nav id="nav" aria-label="Main"></nav>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),v=$('#v');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=n=>{const p=ICONS[n]||ICONS.sparkle;return `<svg class="i" viewBox="0 0 120 124" aria-hidden="true"><path class="a" fill-rule="evenodd" d="${p[0]}"/><path class="m" fill-rule="evenodd" d="${p[1]}"/></svg>`};
+const MOODS=['Awful','Bad','Okay','Good','Great'],MI=['awful','bad','okay','good','great'];
+const TAGS=['Grateful','Calm','Tired','Happy','Busy','Stressed','Loved','Bored','Proud'];
+const PROMPTS=['What made you smile today?','What is one thing you want to remember about today?','Who did you enjoy talking to, and why?','What was the hardest part of the day?','Describe today in three words, then explain one of them.','What are you grateful for right now?','What did you learn today?','If today had a colour, which one would it be?','What would you tell yourself this morning?','What are you looking forward to tomorrow?','What place felt good to be in lately?','What small thing went right today?'];
+const ASK=['How are you today?','What happened today that you want to remember?','Who were you with, or where did you go?','How did it make you feel?','Is there anything you want to say to tomorrow?'];
+const COLORS=['#f55d92','#4db6f0','#ffd84f','#f9b5cf','#a7daf7','#ffffff'],CHARMS=['sparkle','crown','location','camera','calendar','heart'];
+const pad=n=>String(n).padStart(2,'0');
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const F=(t,o)=>new Date(t).toLocaleDateString('en-GB',o),tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('dayone:'+k))??d}catch{return d}},set(k,x){try{localStorage.setItem('dayone:'+k,JSON.stringify(x));return true}catch{return false}}};
+
+let E=ls.get('entries',[]),gone=ls.get('gone',[]),cover=ls.get('cover',{title:'My Journal',color:COLORS[0],charm:'sparkle'}),coverNew=ls.get('coverNew',false);
+let cur=null,fresh=ls.get('draft',null),chat=ls.get('chat',{n:0,a:[]}),tab='list',q=null,month=null,day=null,shuffle=0,pc=null,ask=false,feel=null,cloud=null,busy=false;
+const sorted=()=>[...E].sort((a,b)=>b.at-a.at);
+const persist=()=>{const ok=ls.set('entries',E);ls.set('gone',gone);return ok};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
+const src=p=>p.id?'/_blob/'+encodeURIComponent(p.id):(/^data:image\//.test(p.data||'')?p.data:'');
+
+/* storage: this browser always; the signed-in person's private space when the page offers it */
+let line=Promise.resolve();
+const push=id=>{line=line.then(async()=>{
+  const e=E.find(x=>x.id===id);if(!cloud||!e||!e.dirty)return;
+  try{
+    if(cloud.assets)for(const p of e.photos||[])if(p.data&&!p.id){const b=Uint8Array.from(atob(p.data.split(',')[1]),c=>c.charCodeAt(0));p.id=(await cloud.assets.upload(new Blob([b],{type:'image/jpeg'}))).id;delete p.data}
+    if((e.photos||[]).some(p=>!p.id))return;
+    const stamp=e.up,{dirty,...doc}=e;await cloud.col.doc(id).set(JSON.parse(JSON.stringify(doc)));
+    const now=E.find(x=>x.id===id);if(now&&now.up===stamp)delete now.dirty;persist();
+  }catch(x){cloud.err=true}
+});return line};
+const drop=id=>{line=line.then(async()=>{if(!cloud)return;try{await cloud.col.doc(id).delete();gone=gone.filter(g=>g!==id);persist()}catch{cloud.err=true}})};
+const save=e=>{e.up=Date.now();e.dirty=1;const old=E;E=[...E.filter(x=>x.id!==e.id),e];if(!persist()){E=old;persist();toast('No space left here. Remove a photo and try again.');return false}push(e.id);return true};
+const remove=id=>{E=E.filter(x=>x.id!==id);gone.push(id);persist();drop(id)};
+const saveCover=()=>{ls.set('cover',cover);coverNew=true;ls.set('coverNew',true);if(cloud)cloud.set.doc('cover').set({...cover}).then(()=>{coverNew=false;ls.set('coverNew',false)}).catch(()=>{})};
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const [db,user,assets]=await Promise.all(['db','user','assets'].map(n=>claude.use(n)));
+  if(!db||!user)return;const id=await user.id();if(!id||!(await user.canEdit()))return;
+  const c={col:db.collection('data/users/'+id+'/lists/entries'),set:db.collection('data/users/'+id+'/lists/settings'),assets};
+  c.col.onSnapshot(s=>{
+    if(s.metadata?.fromCache)return;const first=!cloud;cloud=c;
+    const have=s.docs.map(d=>d.data()).filter(d=>d&&d.id&&!gone.includes(d.id)),mine=E.filter(e=>e.dirty),ids=new Set(mine.map(e=>e.id));
+    E=[...have.filter(d=>!ids.has(d.id)).map(d=>JSON.parse(JSON.stringify(d))),...mine];persist();
+    if(first){mine.forEach(e=>push(e.id));gone.forEach(drop)}
+    if(['today','journal','more'].includes(view())&&document.activeElement?.tagName!=='INPUT')render(true);
+  },()=>{});
+  const s=await c.set.doc('cover').get();
+  if(coverNew){await c.set.doc('cover').set({...cover});coverNew=false;ls.set('coverNew',false)}
+  else if(s.exists){const d=s.data();cover={title:String(d.title||''),color:COLORS.includes(d.color)?d.color:COLORS[0],charm:CHARMS.includes(d.charm)?d.charm:'sparkle'};ls.set('cover',cover);if(['journal','more'].includes(view()))render(true)}
+}catch{}})();
+
+/* pieces */
+const back=()=>`<button class="rd w" data-a="back" aria-label="Back">${I('back')}</button>`;
+const right=`<button class="rd" data-a="cal" aria-label="Calendar">${I('calendar')}</button><button class="rd w" data-go="more" aria-label="My journal">${I('profile')}</button>`;
+const top=(r,b=true)=>`${b?'<span class="blob"></span>':''}<div class="top">${b?back():''}<div>${r}</div></div>`;
+const head=(t,s)=>`<h1 dir="auto">${esc(t)}</h1><p class="sub">${esc(s)}</p>`;
+const label=e=>e.title||(e.text||'').split('\n')[0]||(e.mood!=null?'Feeling '+MOODS[e.mood].toLowerCase():e.event||e.place||'Photo');
+const card=e=>{const p=e.photos?.[0],l=label(e),b=e.title?e.text:'';return `<button class="ent" data-open="${esc(e.id)}"><span class="d">${F(e.at,{weekday:'short'}).toUpperCase()}<b>${new Date(e.at).getDate()}</b></span><span class="t"><b dir="auto">${esc(l)}</b>${b?`<p dir="auto">${esc(b)}</p>`:''}<small>${esc([tm(e.at),e.place,e.event!==l&&e.event].filter(Boolean).join(' · '))}</small></span>${p?`<img src="${esc(src(p))}" alt="">`:e.mood!=null?I(MI[e.mood]):I('next')}</button>`};
+const list=a=>{let m='',h='';for(const e of a){const k=F(e.at,{month:'long',year:'numeric'});if(k!==m){m=k;h+=`<div class="mon">${k}</div>`}h+=card(e)}return h};
+const empty=(i,t)=>`<div class="empty">${I(i)}<p>${t}</p></div>`;
+const moodRow=(m,a)=>`<div class="moods">${MOODS.map((n,i)=>`<button data-${a}="${i}" aria-pressed="${m===i}" aria-label="${n}">${I(MI[i])}</button>`).join('')}</div>`;
+const chips=(on,a,cnt)=>`<div class="chips">${TAGS.map(t=>`<button data-${a}="${t}" aria-pressed="${on.includes(t)}">${t}${cnt?.[t]?' · '+cnt[t]:''}</button>`).join('')}</div>`;
+const book=()=>`<div class="cover ${COLORS.indexOf(cover.color)<2?'w onb':''}" style="background:${cover.color};${COLORS.indexOf(cover.color)<2?'color:#fff;':''}${cover.color==='#ffd84f'?'--rb:#f55d92':''}">${I(cover.charm)}<div dir="auto">${esc(cover.title||'My Journal')}</div><small>${new Date().getFullYear()}</small></div>`;
+
+const V={
+today(){const k=dk(Date.now()),t=sorted().filter(e=>dk(e.at)===k);
+return `<div class="top" style="align-items:start;margin-bottom:22px"><span>${head('Today',F(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</span><div>${right}</div></div>
+<button class="bar w" data-a="new">${I('add')}New Entry${I('forward')}</button>
+<button class="new w onb" data-go="prompts">${I('note')}<span><b>New</b>Start something beautiful</span><span class="rd">${I('forward')}</span></button>
+<div class="hd"><h2>Daily Chat</h2></div><button class="chatc" data-go="chat">${I('chat')}<span>How are you<br>today?</span>${I('heart')}</button>
+<div class="hd"><h2>Moments</h2><button class="lnk" data-a="media">See all ${I('next')}</button></div>
+<div class="tri"><button data-moment="photo">${I('camera')}Photos</button><button data-moment="place">${I('location')}Places</button><button data-moment="event">${I('calendar')}Events</button></div>
+${t.length?`<div class="hd"><h2>Written today</h2></div>${t.map(card).join('')}`:''}`},
+
+journal(){let a=sorted(),b='';
+if(q!==null&&q.trim()){const s=q.trim().toLowerCase();a=a.filter(e=>[e.title,e.text,e.place,e.event,...(e.tags||[])].join(' ').toLowerCase().includes(s))}
+if(tab==='list')b=a.length?list(a):empty('journal',q?.trim()?'No entry matches that search.':'Your journal is empty. Tap + to write the first page.');
+if(tab==='calendar'){const m=month||new Date(new Date().getFullYear(),new Date().getMonth(),1),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),has=new Set(a.map(e=>dk(e.at))),td=dk(Date.now());
+b=`<div class="panel"><div class="hd" style="margin:0 0 10px;align-items:center"><button class="rd" data-m="-1" aria-label="Previous month">${I('back')}</button><b>${F(m,{month:'long',year:'numeric'})}</b><button class="rd" data-m="1" aria-label="Next month">${I('forward')}</button></div><div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}${'<span></span>'.repeat((m.getDay()+6)%7)}${Array.from({length:n},(_,i)=>{const k=m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(i+1);return `<button data-day="${k}" class="${has.has(k)?'has ':''}${k===td?'tod ':''}${k===day?'sel':''}" aria-label="${k}${has.has(k)?', has entries':''}">${i+1}</button>`}).join('')}</div></div>`;
+if(day){const l=a.filter(e=>dk(e.at)===day);b+=`<div class="mon">${F(day+'T12:00',{weekday:'long',day:'numeric',month:'long'})}</div>`+(l.map(card).join('')||empty('note','Nothing written on this day.'))+(day<=td?`<button class="txt" data-a="newday">Write for this day</button>`:'')}}
+if(tab==='media'){const p=a.flatMap(e=>(e.photos||[]).map(p=>[e,p]));b=p.length?`<div class="panel grid">${p.map(([e,p])=>`<button data-open="${esc(e.id)}" aria-label="Open entry from ${dk(e.at)}"><img src="${esc(src(p))}" alt=""></button>`).join('')}</div>`:empty('camera','Photos you add to entries show up here.')}
+if(tab==='places'){const g={};a.forEach(e=>{if(e.place)(g[e.place]??=[]).push(e)});b=Object.entries(g).map(([p,l])=>`<div class="mon" dir="auto">${esc(p)} · ${l.length}</div>${l.map(card).join('')}`).join('')||empty('location','Places you add to entries show up here.')}
+return top(`<span class="pill w"><button data-a="search" aria-label="Search">${I('search')}</button><button data-go="feel" aria-label="How I feel">${I('good')}</button><button data-go="more" aria-label="More">${I('profile')}</button></span>`)+head(cover.title||'Journal',new Date().getFullYear())
++(q!==null?`<input id="q" type="search" dir="auto" style="margin-top:14px" aria-label="Search entries" placeholder="Search entries" value="${esc(q)}">`:'')
++`<div class="tabs w onb" ${b.startsWith('<div class="panel')?'':'style="border-radius:28px;padding-bottom:6px"'}>${I('journal')}${['list','calendar','media','places'].map(t=>`<button data-tab="${t}" aria-pressed="${tab===t}"><span>${t[0].toUpperCase()+t.slice(1)}</span></button>`).join('')}</div>${b}<button class="rd w fab" data-a="new" aria-label="New entry">${I('add')}</button>`},
+
+prompts(){const a=PROMPTS.map((_,i)=>PROMPTS[(i+shuffle)%PROMPTS.length]).slice(0,5);
+return top(right)+head('Prompts','Pick a question and start writing')+`<div style="margin-top:22px">${a.map((p,i)=>`<button class="row" style="background:var(--${['pk2','bl2','ye2'][i%3]})" data-prompt="${esc(p)}">${I(['sparkle','heart','note','today','chat'][i])}<span>${esc(p)}</span>${I('next')}</button>`).join('')}</div><button class="bar b w onb" data-a="shuffle" style="margin-top:10px">${I('sparkle')}Show other prompts${I('forward')}</button>`},
+
+more(){const n=E.length,days=new Set(E.map(e=>dk(e.at)));let s=0,d=new Date();if(!days.has(dk(d)))d.setDate(d.getDate()-1);while(days.has(dk(d))){s++;d.setDate(d.getDate()-1)}
+return top(right)+head('More',`${n} ${n===1?'entry':'entries'}, ${s} ${s===1?'day':'days'} in a row`)+book()
++[['feel','good','How I Feel'],['cover','sparkle','Customize'],['chat','chat','Daily Chat']].map(([g,i,t])=>`<button class="row" data-go="${g}">${I(i)}<span>${t}</span>${I('next')}</button>`).join('')
++`<button class="row" data-a="copy">${I('note')}<span>Copy all my entries</span></button><p class="sub" style="padding:8px 14px">${cloud&&!cloud.err?'Your entries are saved to your account. They are private to you and open on any device you sign in on.':'Your entries are saved in this browser on this device. Clearing the browser data deletes them, so copy them out now and then.'}</p>`},
+
+feel(){const id='mood-'+dk(Date.now()),saved=E.find(e=>e.id===id);feel??={mood:saved?.mood??null,tags:[...(saved?.tags||[])]};
+const D=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-6+i);const l=E.filter(e=>e.mood!=null&&dk(e.at)===dk(d));return{d,m:l.length?l.reduce((s,e)=>s+e.mood,0)/l.length:null}});
+const P=D.map((x,i)=>x.m==null?null:[26+i*50,104-x.m*21]).filter(Boolean),avg=D.filter(x=>x.m!=null),cnt={};
+E.filter(e=>dk(e.at)>=dk(D[0].d)).forEach(e=>(e.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+const path=P.map((p,i)=>i?`C${(P[i-1][0]+p[0])/2} ${P[i-1][1]} ${(P[i-1][0]+p[0])/2} ${p[1]} ${p[0]} ${p[1]}`:`M${p}`).join('');
+return top(right)+head('How I Feel','Lately, based on your journal')+`<div class="panel" style="margin-top:20px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>Last 7 days</span><span style="color:var(--mag)">${avg.length?'Mostly '+MOODS[Math.round(avg.reduce((s,x)=>s+x.m,0)/avg.length)].toLowerCase():''}</span></div>
+<svg viewBox="0 0 352 146" style="width:100%;display:block" role="img" aria-label="Mood over the last 7 days"><path d="${path}" fill="none" stroke="#f55d92" stroke-width="5" stroke-linecap="round"/>${P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${i===P.length-1?'#f55d92':'#fff'}" stroke="#f55d92" stroke-width="4"/>`).join('')}${D.map((x,i)=>`<text x="${26+i*50}" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="${i===6?'var(--mag)':'var(--mute)'}">${F(x.d,{weekday:'narrow'})}</text>`).join('')}${P.length?'':'<text x="176" y="66" text-anchor="middle" font-size="16" fill="var(--mute)">Rate today to start your line</text>'}</svg></div>
+<div class="hd"><h2>Rate how you feel</h2></div>${moodRow(feel.mood,'fm')}<p style="text-align:center;color:var(--mag);font-weight:700;margin-top:12px;min-height:26px">${feel.mood!=null?MOODS[feel.mood]:''}</p>
+<div class="lb">What shaped it</div>${chips(feel.tags,'ft',cnt)}<button class="bar b w onb" data-a="mood" style="margin-top:26px" ${feel.mood==null?'disabled':''}>${I('sparkle')}Save my mood${I('next')}</button>`},
+
+cover(){pc??={...cover};const real=cover;cover=pc;const b=book();cover=real;
+return top(right)+head('Customize','Make your journal feel like you')+`<div id="bk">${b}</div><div class="lb">Cover color</div><div class="sw">${COLORS.map((c,i)=>`<button data-col="${c}" style="background:${c}" aria-pressed="${pc.color===c}" aria-label="${['Pink','Blue','Yellow','Light pink','Light blue','White'][i]}"></button>`).join('')}</div>
+<label for="ct">Title</label><input id="ct" dir="auto" maxlength="40" value="${esc(pc.title)}"><div class="lb">Charm</div><div class="moods" style="grid-template-columns:repeat(6,minmax(0,1fr))">${CHARMS.map(c=>`<button data-charm="${c}" aria-pressed="${pc.charm===c}" aria-label="${c}">${I(c)}</button>`).join('')}</div>
+<button class="bar w" data-a="cover" style="margin-top:28px">${I('check')}Save my journal${I('next')}</button>`},
+
+chat(){const n=chat.a.length,done=n>=ASK.length;
+return top(right)+head('Daily Chat','Answer a few questions and get a journal entry')+`<div style="margin-top:24px" aria-live="polite">${ASK.slice(0,n+1).map((x,i)=>`<div class="msg">${x}</div>${chat.a[i]!=null?`<div class="msg me" dir="auto">${esc(chat.a[i]||'Skipped')}</div>`:''}`).join('')}${done?'<div class="msg">Thank you. Your entry is ready to read and edit.</div>':''}</div>`
++(done?'':`<div class="say"><input id="say" dir="auto" aria-label="Your answer" placeholder="Write your answer" value="${esc(chat.t||'')}"><button class="rd w" data-a="say" aria-label="Send">${I('forward')}</button></div><button class="txt" data-a="skip" style="margin-top:4px">Skip this question</button>`)
++(chat.a.some(Boolean)?`<button class="bar b w onb" data-a="make" style="margin-top:16px">${I('note')}Turn it into an entry${I('next')}</button>`:'')+(n?`<button class="txt" data-a="over">Start over</button>`:'')},
+
+write(){if(!cur)cur=fresh||blank();const e=cur,d=new Date(e.at||Date.now());
+return top(right)+`<h1>${e.old?'Your entry':'New Entry'}</h1>${e.prompt?`<div class="msg" style="margin:14px 0 0">${esc(e.prompt)}</div>`:''}
+<label for="f-title">Title</label><input id="f-title" dir="auto" placeholder="Give the day a name" value="${esc(e.title)}"><label for="f-text">Your words</label><textarea id="f-text" dir="auto" placeholder="Write about your day">${esc(e.text)}</textarea>
+<div class="lb">How do you feel?</div>${moodRow(e.mood,'wm')}
+<div class="lb">Photos</div><div class="ph">${e.photos.map((p,i)=>`<div><img src="${esc(src(p))}" alt="Photo ${i+1}"><button data-rm="${i}" aria-label="Remove photo ${i+1}"><span>×</span></button></div>`).join('')}<label aria-label="Add photos">${I('camera')}<input id="f-ph" type="file" accept="image/*" multiple aria-label="Add photos"></label></div>
+<label for="f-place">Place</label><input id="f-place" dir="auto" placeholder="Where were you?" value="${esc(e.place)}"><label for="f-event">Event</label><input id="f-event" dir="auto" placeholder="What was the occasion?" value="${esc(e.event)}">
+<div class="lb">What shaped it</div>${chips(e.tags,'wt')}<label for="f-at">Date and time</label><input id="f-at" type="datetime-local" value="${dk(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}">
+<button class="bar w" data-a="save" style="margin-top:26px">${I('check')}Save entry${I('next')}</button>${ask?`<p style="text-align:center;margin-top:16px">Delete this ${e.old?'entry':'draft'} for good?</p><div style="display:flex;justify-content:center"><button class="txt" style="margin:0" data-a="del">Yes, delete</button><button class="txt" style="margin:0;color:var(--ink)" data-a="keep">Keep it</button></div>`:`<button class="txt" data-a="ask">${e.old?'Delete entry':'Discard draft'}</button>`}`}
+};
+const blank=o=>({id:uid(),at:null,title:'',text:'',mood:null,tags:[],place:'',event:'',photos:[],prompt:'',...o});
+const filled=e=>e&&(e.title||e.text||e.mood!=null||e.photos.length||e.place||e.event||e.tags.length);
+const view=()=>{const h=location.hash.slice(1);return V[h]?h:'today'};
+const NAV=[['today','today','Today'],['journal','journal','Journals'],['prompts','sparkle','Prompts'],['more','more','More']],UNDER={feel:'journal',cover:'more',chat:'today',write:'journal'};
+function render(stay){const w=view(),y=scrollY;v.innerHTML=V[w]();$('#nav').innerHTML=NAV.map(([g,i,t])=>`<button data-go="${g}" ${(UNDER[w]||w)===g?'aria-current="page"':''}>${I(i)}${t}</button>`).join('');scrollTo(0,stay?y:0)}
+const go=w=>{if(view()===w)render();else location.hash=w};
+const keep=()=>{if(cur&&!cur.old){fresh=filled(cur)?cur:null;ls.set('draft',fresh)}};
+const start=o=>{const d=filled(fresh)&&!Object.keys(o||{}).length?fresh:blank(o);cur=d;ask=false;go('write')};
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image;m.onload=()=>{const k=Math.min(1,(cloud?.assets?1400:640)/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',cloud?.assets?.8:.7))};m.onerror=no;m.src=u});
+const answer=t=>{chat.a.push(t);chat.t='';ls.set('chat',chat);render(true);scrollTo(0,document.body.scrollHeight);$('#say')?.focus()};
+const flip=(a,t)=>a.includes(t)?a.filter(x=>x!==t):[...a,t];
+
+const A={
+back(){const w=view();if(w==='write'){keep();cur=null}go(w==='journal'||w==='chat'||w==='prompts'||w==='more'?'today':w==='cover'?'more':'journal')},
+new(){start()},newday(){start({at:+new Date(day+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes()))})},
+cal(){tab='calendar';go('journal')},media(){tab='media';go('journal')},
+search(){q=q===null?'':null;render(true);$('#q')?.focus()},shuffle(){shuffle=(shuffle+5)%PROMPTS.length;render(true)},
+say(){const t=$('#say').value.trim();if(t)answer(t)},skip(){answer('')},over(){chat={n:0,a:[]};ls.set('chat',chat);render()},
+make(){const a=chat.a.filter(Boolean);const d=blank({title:F(Date.now(),{weekday:'long',day:'numeric',month:'long'}),text:a.join('\n\n')});chat={n:0,a:[]};ls.set('chat',chat);cur=d;keep();ask=false;go('write')},
+mood(){const id='mood-'+dk(Date.now()),o=E.find(e=>e.id===id);if(save({...blank(),...(o||{}),id,at:Date.now(),mood:feel.mood,tags:[...feel.tags]})){toast('Mood saved');render(true)}},
+cover(){cover={...pc,title:pc.title.trim()||'My Journal'};saveCover();pc=null;toast('Your journal is ready');go('more')},
+save(){if(busy)return toast('Still adding your photo');if(!filled(cur))return toast('Write something first');const {old,...e}=cur;e.at=e.at||Date.now();if(save(e)){if(!old){fresh=null;ls.set('draft',null)}cur=null;tab='list';q=null;toast('Entry saved');go('journal')}},
+ask(){ask=true;render(true)},keep(){ask=false;render(true)},
+del(){if(cur.old)remove(cur.id);else{fresh=null;ls.set('draft',null)}cur=null;ask=false;toast('Deleted');go('journal')},
+async copy(){const t=sorted().map(e=>[F(e.at,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+tm(e.at),e.title,e.text,e.mood!=null&&'Mood: '+MOODS[e.mood],e.place&&'Place: '+e.place,e.event&&'Event: '+e.event].filter(Boolean).join('\n')).join('\n\n---\n\n');if(!t)return toast('No entries to copy yet');try{await navigator.clipboard.writeText(t);toast('Entries copied')}catch{toast('Copying was blocked here')}}
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){if(view()==='write'){keep();cur=null}if(d.go==='feel')feel=null;if(d.go==='cover')pc=null;go(d.go)}
+else if(d.a)A[d.a]();
+else if(d.open){const e=E.find(x=>x.id===d.open);if(e){cur={...blank(),...JSON.parse(JSON.stringify(e)),old:1};ask=false;go('write')}}
+else if(d.tab){tab=d.tab;render(true)}
+else if(d.m){const m=month||new Date();month=new Date(m.getFullYear(),m.getMonth()+ +d.m,1);day=null;render(true)}
+else if(d.day){day=d.day;render(true)}
+else if(d.prompt){start({prompt:d.prompt})}
+else if(d.moment){start();if(view()==='write')render();setTimeout(()=>{const f=$({photo:'#f-ph',place:'#f-place',event:'#f-event'}[d.moment]);f?.scrollIntoView({block:'center'});f?.focus()},60)}
+else if(d.fm){feel.mood=+d.fm;render(true)}else if(d.ft){feel.tags=flip(feel.tags,d.ft);render(true)}
+else if(d.wm){cur.mood=cur.mood===+d.wm?null:+d.wm;keep();render(true)}else if(d.wt){cur.tags=flip(cur.tags,d.wt);keep();render(true)}
+else if(d.rm){cur.photos.splice(+d.rm,1);keep();render(true)}
+else if(d.col){pc.color=d.col;render(true)}else if(d.charm){pc.charm=d.charm;render(true)}});
+document.addEventListener('input',ev=>{const t=ev.target,i=t.id;
+if(i==='q'){q=t.value;const p=t.selectionStart;render(true);const n=$('#q');n.focus();n.setSelectionRange(p,p)}
+else if(i==='say'){chat.t=t.value;ls.set('chat',chat)}
+else if(i==='ct'){pc.title=t.value;const r=cover;cover=pc;$('#bk').innerHTML=book();cover=r}
+else if(i==='f-at'){const x=+new Date(t.value);if(x)cur.at=x;keep()}
+else if(/^f-(title|text|place|event)$/.test(i)){cur[i.slice(2)]=t.value;keep()}});
+document.addEventListener('change',async ev=>{if(ev.target.id!=='f-ph')return;const e=cur;busy=true;let bad=0;for(const f of [...ev.target.files]){try{e.photos.push({data:await shrink(f)})}catch{bad++}}busy=false;if(cur===e){keep();render(true)}if(bad)toast('That picture could not be opened')});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='say'&&!ev.isComposing)A.say()});
+addEventListener('hashchange',()=>{if(view()!=='write'&&cur){keep();cur=null}render()});
+
+const boot=s=>{if(s.cur)cur=s.cur;if(s.tab)tab=s.tab;if(s.pc)pc=s.pc;if(s.feel)feel=s.feel;render()};
+window.claude?.hot?.snapshot(()=>({cur,tab,pc,feel}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+const off=()=>$('#splash').classList.add('off');$('#splash').onclick=off;setTimeout(off,1500);
+}
+</script>
+</body>
+</html>
